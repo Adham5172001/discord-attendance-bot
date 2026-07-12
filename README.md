@@ -1,43 +1,33 @@
 # Discord Voice Attendance Bot
 
-A Discord bot that records voice-channel join, leave, and channel-switch events and exposes attendance summaries through text commands.
-
-> **Maturity: functional prototype.** Attendance is stored in a local JSON file. This is suitable for a small single-process deployment, not a multi-instance or compliance-sensitive production service.
+A functional Discord bot prototype that records voice-channel join, leave, and channel-switch events.
 
 ## Features
 
-- Voice-channel session tracking
-- Per-user and server attendance summaries
+- Voice session tracking
+- Per-user and server summaries
 - JSON persistence
-- Structured logging for hosted deployments
-- Cloud-oriented `Procfile` and Python runtime configuration
+- Structured logging
+- Hosted-process configuration
 
 ## Setup
 
 ```bash
-git clone https://github.com/Adham5172001/discord-attendance-bot.git
-cd discord-attendance-bot
 pip install -r requirements.txt
 ```
 
-Create a `.env` file containing your bot token:
+Create a `.env` file:
 
 ```text
 DISCORD_TOKEN=replace-with-your-token
 ```
 
-Enable the Message Content and Voice State intents for the bot in GitHub's Discord Developer Portal, then run:
+Enable Message Content and Voice State intents in the Discord Developer Portal, then run `python bot.py`.
 
-```bash
-python bot.py
-```
+## Limitations
 
-## Operational limitations
+JSON storage is not transactional or suitable for multiple bot instances. Ephemeral hosting may delete data. Administrators should establish consent, retention, export, and deletion policies before collecting attendance.
 
-- JSON writes are not transactional and can be corrupted by concurrent processes.
-- Ephemeral hosting can delete the attendance file during restart or redeployment.
-- Server administrators should document consent, retention, export, and deletion policies before collecting attendance data.
-- Music commands currently report hosting limitations; audio playback is not an active feature.
+## License
 
-For durable deployment, replace JSON persistence with SQLite or PostgreSQL and add automated tests around session lifecycle handling.
-
+[MIT](LICENSE)
